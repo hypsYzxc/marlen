@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Мастера — студия красоты «Марлен»</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff8fa;--bg2:#ffeef3;--card:#ffffffcc;--tx:#3a2430;--mut:#8a6b78;--p:#e86a9a;--p2:#f7a8c4;--p3:#ffd6e4;--line:#f6d3df;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;line-height:1.7}
+h1,h2,h3{font-family:Georgia,"Playfair Display","Times New Roman",serif;font-weight:500;margin:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,var(--bg),var(--bg2))}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 18s ease-in-out infinite}
+.b1{width:460px;height:460px;background:var(--p3);top:-120px;left:-100px}
+.b2{width:380px;height:380px;background:var(--p2);top:45%;right:-120px;animation-delay:-5s;opacity:.3}
+.b3{width:320px;height:320px;background:#ffe3ef;bottom:-90px;left:30%;animation-delay:-9s}
+@keyframes float{50%{transform:translate(50px,-60px) scale(1.15)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:calc(12px + env(safe-area-inset-top,0px)) 5vw 12px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(14px);background:var(--card);border-bottom:1px solid var(--line)}
+.logo{font-family:Georgia,serif;font-size:26px;letter-spacing:.04em;color:var(--p)}
+nav .links{display:flex;gap:22px;font-size:14px}
+nav .links a{position:relative;color:var(--mut);transition:.3s}
+nav .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--p);transition:.3s}
+nav .links a:hover,nav .links a.cur{color:var(--p)}
+nav .links a:hover::after,nav .links a.cur::after{width:100%}
+#mb{display:none;background:none;border:0;font-size:28px;color:var(--p);cursor:pointer}
+
+.btn{display:inline-block;border:0;cursor:pointer;font:600 14px inherit;font-family:inherit;color:#fff;padding:14px 30px;border-radius:40px;background:linear-gradient(120deg,var(--p),#f58fb5);box-shadow:0 10px 26px #e86a9a55;transition:.35s}
+.btn:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 16px 34px #e86a9a77}
+.btn.ghost{background:transparent;color:var(--p);box-shadow:inset 0 0 0 2px var(--p)}
+.btn.ghost:hover{background:var(--p);color:#fff}
+
+section{position:relative;max-width:1200px;margin:auto;padding:110px 6vw}
+section.band::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;z-index:-1}
+.w::before{background:#ffffffd9}
+.pk::before{background:linear-gradient(180deg,#ffeaf2d9,#ffd8e7d9)}
+
+.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:140px;padding-bottom:70px}
+.tag{display:inline-block;padding:7px 18px;border-radius:30px;background:var(--card);border:1px solid var(--line);color:var(--p);font-size:13px;margin-bottom:26px}
+.hero h1{font-size:clamp(52px,11vw,140px);line-height:1.05;background:linear-gradient(120deg,var(--p),#ff9ec2,var(--p));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.hero p{max-width:620px;color:var(--mut);font-size:18px;margin:22px auto 34px}
+.cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+
+h2{font-size:clamp(34px,6vw,68px);text-align:center;margin-bottom:12px;line-height:1.15}
+h2::after{content:"";display:block;width:0;height:3px;margin:14px auto 0;border-radius:3px;background:linear-gradient(90deg,var(--p2),var(--p));transition:1.2s .4s}
+h2.show::after{width:90px}
+.sub{text-align:center;color:var(--mut);margin:0 auto 54px;max-width:640px;font-size:17px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:36px;padding:36px;backdrop-filter:blur(12px);box-shadow:0 16px 44px #e86a9a22;transition:transform .35s,box-shadow .4s,border-color .4s}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 50px #e86a9a33;border-color:var(--p2)}
+.card h3{font-size:28px;margin-bottom:6px}
+.card p{color:var(--mut);margin:0 0 10px;font-size:15px}
+.lvl{display:inline-block;font-size:12px;font-weight:600;color:var(--p);background:var(--p3);border-radius:20px;padding:4px 14px;margin-bottom:14px}
+
+.master{text-align:center}
+.ph{width:130px;height:130px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;font:italic 56px Georgia,serif;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));border:5px solid #fff;box-shadow:0 14px 34px #e86a9a44;transition:.5s}
+.master:hover .ph{transform:rotate(-6deg) scale(1.07)}
+.master .btn{margin-top:12px;padding:11px 24px}
+.master.open{background:linear-gradient(135deg,#fff,#ffeef4);border-style:dashed}
+.master.open .ph{background:var(--p3);color:var(--p)}
+
+.cmp{max-width:900px;margin:auto;background:#fff;border:2px solid var(--line);border-radius:36px;box-shadow:0 24px 60px #e86a9a22;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:18px 26px;text-align:left;border-bottom:1px solid var(--line)}
+th{font:500 22px Georgia,serif;color:var(--p)}
+td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}
+td:not(:first-child){font:500 20px Georgia,serif}
+tbody tr{transition:background .3s}
+tbody tr:hover{background:var(--bg2)}
+tbody tr:last-child td{border-bottom:0}
+.dash{color:var(--p2)}
+.note{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
+
+.cares{list-style:none;padding:0;margin:0 auto;max-width:760px}
+.cares li{padding:16px 0 16px 46px;position:relative;border-bottom:1px solid var(--line);font-size:17px}
+.cares li::before{content:"♡";position:absolute;left:6px;color:var(--p);font-size:22px}
+
+.promo{border-radius:44px;padding:56px;background:linear-gradient(120deg,var(--p),#f9a1c2);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;box-shadow:0 24px 50px #e86a9a44}
+.promo h3{font-size:clamp(30px,4vw,46px)}
+.promo p{margin:8px 0 0;opacity:.92;max-width:520px}
+.promo .btn{background:#fff;color:var(--p);box-shadow:none}
+
+footer{text-align:center;padding:50px 20px 70px;color:var(--mut);font-size:13px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.show{opacity:1;transform:none}
+.card.rv.show:hover{transform:translateY(-8px)}
+
+@media(max-width:720px){
+nav .links{display:none}
+nav.open .links{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#fff;padding:20px 6vw 26px;gap:18px;border-bottom:1px solid var(--line);font-size:17px}
+#mb{display:block}.nb{display:none}
+section{padding:80px 5vw}
+.hero{padding-top:120px}.hero p{font-size:16px}
+.card{padding:28px}.promo{padding:32px}
+th,td{padding:14px 16px}
+nav,.card{backdrop-filter:none}nav{background:#fffffff2}
+.blob{animation:none;filter:blur(40px)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<nav>
+<a href="marlen.html" class="logo">Марлен</a>
+<div class="links">
+<a href="marlen.html#about">О нас</a><a href="marlen.html#services">Услуги</a><a href="marlen.html#gallery">Работы</a><a href="marlen.html#prices">Цены</a><a href="masters.html" class="cur">Мастера</a><a href="marlen.html#reviews">Отзывы</a><a href="marlen.html#jobs">Вакансии</a><a href="marlen.html#contacts">Контакты</a>
+</div>
+<a href="marlen.html#booking" class="btn nb" style="padding:10px 22px">Записаться</a>
+<button id="mb" aria-label="Меню">☰</button>
+</nav>
+
+<section class="hero">
+<span class="tag">Студия красоты · Омск</span>
+<h1>Наши мастера</h1>
+<p>Люди, ради которых к нам возвращаются годами. Они слушают, объясняют и делают так, чтобы вам было к лицу и удобно в жизни.</p>
+<div class="cta"><a href="#team" class="btn">Познакомиться</a><a href="marlen.html#booking" class="btn ghost">Записаться онлайн</a></div>
+</section>
+
+<section id="team" class="band w">
+<h2 class="rv">Команда «Марлен»</h2>
+<p class="sub rv">Гости называют наших мастеров «феями красоты». Вот те, о ком чаще всего пишут в отзывах.</p>
+<div class="grid">
+<div class="card master rv"><div class="ph">У</div><span class="lvl">Старший мастер</span><h3>Ульяна</h3><p>Маникюр и стрижки. Гости отмечают, что результат получается даже лучше задуманного.</p><a href="marlen.html#booking" class="btn">Записаться</a></div>
+<div class="card master rv"><div class="ph">А</div><span class="lvl">Мастер</span><h3>Арина</h3><p>Профессионал своего дела: аккуратная работа и внимание к каждой детали.</p><a href="marlen.html#booking" class="btn">Записаться</a></div>
+<div class="card master open rv"><div class="ph">?</div><span class="lvl">Вакансия</span><h3>Может быть, вы</h3><p>Ищем мастера ногтевого сервиса — от 40 000 до 80 000 ₽ в месяц на руки.</p><a href="marlen.html#jobs" class="btn ghost">Подробнее</a></div>
+</div>
+</section>
+
+<section id="levels" class="band pk">
+<h2 class="rv">Три уровня мастеров</h2>
+<p class="sub rv">Мастер, старший мастер и топ-мастер. Выбирайте уровень под свою задачу и бюджет.</p>
+<div class="grid">
+<div class="card rv"><span class="lvl">Уровень 1</span><h3>Мастер</h3><p>Уверенная классика и ежедневный уход. Лучший выбор, чтобы быстро и аккуратно привести себя в порядок.</p></div>
+<div class="card rv"><span class="lvl">Уровень 2</span><h3>Старший мастер</h3><p>Больше опыта и сложных техник. Подберёт форму, длину и цвет под ваш образ.</p></div>
+<div class="card rv"><span class="lvl">Уровень 3</span><h3>Топ-мастер</h3><p>Авторский подход и самые сложные работы. Для тех, кто хочет перемен или важного события.</p></div>
+</div>
+</section>
+
+<section id="compare" class="band w">
+<h2 class="rv">Сколько это стоит</h2>
+<p class="sub rv">Одна и та же услуга у мастеров разного уровня. Цены из прайса 2ГИС.</p>
+<div class="cmp rv"><table>
+<thead><tr><th>Услуга</th><th>Мастер</th><th>Старший</th><th>Топ</th></tr></thead>
+<tbody>
+<tr><td>Маникюр без покрытия</td><td>950 ₽</td><td>1 100 ₽</td><td class="dash">—</td></tr>
+<tr><td>Педикюр SMART</td><td>2 150 ₽</td><td>2 500 ₽</td><td class="dash">—</td></tr>
+<tr><td>Стрижка чёлки</td><td class="dash">—</td><td>650 ₽</td><td>900 ₽</td></tr>
+<tr><td>Шлифовка волос</td><td class="dash">—</td><td>1 800 ₽</td><td>2 000 ₽</td></tr>
+<tr><td>Вечерний макияж</td><td class="dash">—</td><td>2 600 ₽</td><td>2 950 ₽</td></tr>
+<tr><td>Мужская FADE-стрижка</td><td class="dash">—</td><td>1 400 ₽</td><td>1 700 ₽</td></tr>
+</tbody></table></div>
+<p class="note rv">Прочерк означает, что цена для этого уровня не указана в прайсе.<br>Полный прайс — в <a href="marlen.html#prices" style="color:var(--p);font-weight:600">разделе «Цены»</a>. Окончательную стоимость мастер называет на месте.</p>
+</section>
+
+<section id="care" class="band pk">
+<h2 class="rv">Как мы работаем</h2>
+<p class="sub rv">Не только результат, но и ощущения от визита.</p>
+<ul class="cares rv">
+<li>Встречаем по имени и сначала выслушиваем пожелания</li>
+<li>Показываем варианты и честно говорим, что вам подойдёт</li>
+<li>Используем одноразовые расходные материалы</li>
+<li>Работаем в светлых тёплых залах с мягким светом</li>
+<li>Всегда можно вернуться к своему мастеру</li>
+</ul>
+</section>
+
+<section>
+<div class="promo rv">
+<div><h3>Найдите своего мастера</h3><p>Выберите услугу и уровень мастера, а время и подтверждение мы уточним по телефону.</p></div>
+<a href="marlen.html#booking" class="btn">Записаться онлайн</a>
+</div>
+</section>
+
+<footer>© 2026 Студия красоты «Марлен», Омск · Улица Маршала Жукова, 76 · ежедневно 9:00–21:00</footer>
+
+<script>
+document.getElementById('mb').onclick=function(){document.querySelector('nav').classList.toggle('open')};
+[].forEach.call(document.querySelectorAll('nav .links a'),function(a){a.onclick=function(){document.querySelector('nav').classList.remove('open')}});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.12});
+[].forEach.call(document.querySelectorAll('.rv'),function(el,i){el.style.transitionDelay=(i%3)*.1+'s';io.observe(el)});
+</script>
+</body>
+</html>
